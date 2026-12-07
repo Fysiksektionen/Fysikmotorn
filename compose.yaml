@@ -563,19 +563,19 @@ services:
       PASSBOLT_GPG_SERVER_KEY_EMAIL: passbolt@fysiksektionen.se
       PASSBOLT_GPG_SERVER_KEY_NAME: "Passbolt Fysiksektionen"
 
-  # Bilder - enkel, isolerad statisk bildhosting på /bilder/
-  bilder:
-    container_name: bilder
-    image: docker.io/nginx:1.27-alpine
-    restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          cpus: "0.10"
-    volumes:
-      - ./bilder-nginx.conf:/etc/nginx/conf.d/default.conf:ro
-      - ./services/bilder:/usr/share/nginx/html/bilder:ro
-
+  # # Bilder - enkel, isolerad statisk bildhosting på /bilder/
+  # bilder:
+  #   container_name: bilder
+  #   image: docker.io/nginx:1.27-alpine
+  #   restart: unless-stopped
+  #   deploy:
+  #     resources:
+  #       limits:
+  #         cpus: "0.10"
+  #   volumes:
+  #     - ./bilder-nginx.conf:/etc/nginx/conf.d/default.conf:ro
+  #     - ./services/bilder:/usr/share/nginx/html/bilder:ro
+  #
   konsfekt:
     container_name: konsfekt
     image: ghcr.io/fysiksektionen/konsfekt:latest
