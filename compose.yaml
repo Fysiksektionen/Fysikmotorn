@@ -22,7 +22,7 @@ services:
         # - valkompassen
       - fn-crm-twenty-server
       - passbolt
-      - bilder
+      # - bilder
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf
 
