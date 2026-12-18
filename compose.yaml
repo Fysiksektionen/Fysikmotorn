@@ -15,6 +15,7 @@ services:
       - wordpress-nyHemsida
       - sangbok
       - kons-count
+      - kthfusion-web
         # - cyberfohs
         # - bittan-marke-server
         # - bittan-fysikalen-server
@@ -588,3 +589,13 @@ services:
       - ./servives/konsfekt/db:/konsfekt/db
       - ./services/konsfekt/permission_table.json:/konsfekt/permission_table.json
       - ./services/konsfekt/certificates:/konsfekt/certificates
+
+  ## KTH Fusion (kthfusion.com)
+  kthfusion-web:
+    container_name: kthfusion-web
+    image: ghcr.io/fysiksektionen/kthfusion-web:${KTHFUSION_WEB_VERSION}
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.10"

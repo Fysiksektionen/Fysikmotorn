@@ -31,6 +31,15 @@ OBS! Certifikaten håller i 90 dagar från att de skapas. Om de går ut kommer e
 ## Wordpresshemsidor
 Sektionen underhåller vid skrivande tillfälle 3 stycken Wordpress-sidor: f.kth.se, fysikalen.se, f.kth.se/fadderiet (även ffusion.se, men denna är numera avvecklad och omdirigerar istället). Dessa används för att enkelt kommunicera med omvärlden, och innehållshanteringen av dessa är utspridd på sektionen, där f.kth.se hittills faller på Webmaster.
 
+## KTH Fusion
+[Länk till GitHub](https://github.com/Fysiksektionen/kthfusion-web)
+
+KTH Fusions nya hemsida (https://kthfusion.com), tidigare hostad på GitHub Pages. Det är en helt statisk HTML/CSS/JS-sida utan server-side-kod, paketerad i en liten nginx Docker-image som byggs och publiceras till `ghcr.io/fysiksektionen/kthfusion-web` av ett GitHub Actions-workflow i repot vid varje push till `main`.
+
+Containern (`kthfusion-web`) körs precis som den är, utan mount binds eller volymer, och vår egen nginx skickar vidare all trafik för `kthfusion.com`/`www.kthfusion.com` dit (se `nginx.conf`). Versionen (Docker-taggen) styrs av `KTHFUSION_WEB_VERSION` i `environments.conf`/`.env`, satt till `main` i dagsläget eftersom repot ännu inte gör semver-releaser.
+
+ffusion.se omdirigerar till kthfusion.com, så den regeln i nginx.conf ska finnas kvar.
+
 Sidornas Wordpressversion behöver uppdateras ibland, så gör gärna det! Det sker genom att först uppdatera via adminkonsolen, och sedan ändra versionen i den centrala Docker Compose-filen. Kom ihåg att ta en backup innan!
 
 Notera att det inte finns ett GitHub repo för dessa, utom all information är i backups:en av historiska skäl.
