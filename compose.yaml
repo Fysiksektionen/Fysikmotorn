@@ -277,30 +277,30 @@ services:
       - kons-count-redis
     init: true
 
-  cyberfohs:
-    container_name: cyberfohs
-    image: ghcr.io/fysiksektionen/cyberfohs-appen:${CYBERFOHS_VERSION}
-    command:
-      [
-        "gunicorn",
-        "-c",
-        "config/gunicorn/dev.py",
-        "--access-logfile",
-        "-",
-        "--error-logfile",
-        "-",
-      ]
-    deploy:
-      resources:
-        limits:
-          cpus: "0.15"
-    volumes:
-      - ./services/cyberfohs/static:/src/static
-      - ./services/cyberfohs/media:/src/media
-      - ./services/cyberfohs/data/db:/src/db
-      - ./services/cyberfohs/secretkey.txt:/src/secretkey.txt
-
-    init: true
+  # cyberfohs:
+  #   container_name: cyberfohs
+  #   image: ghcr.io/fysiksektionen/cyberfohs-appen:${CYBERFOHS_VERSION}
+  #   command:
+  #     [
+  #       "gunicorn",
+  #       "-c",
+  #       "config/gunicorn/dev.py",
+  #       "--access-logfile",
+  #       "-",
+  #       "--error-logfile",
+  #       "-",
+  #     ]
+  #   deploy:
+  #     resources:
+  #       limits:
+  #         cpus: "0.15"
+  #   volumes:
+  #     - ./services/cyberfohs/static:/src/static
+  #     - ./services/cyberfohs/media:/src/media
+  #     - ./services/cyberfohs/data/db:/src/db
+  #     - ./services/cyberfohs/secretkey.txt:/src/secretkey.txt
+  #
+  #   init: true
 
   ## bittan_marke
   # bittan-marke-server:
