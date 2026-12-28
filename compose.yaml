@@ -10,15 +10,15 @@ services:
     depends_on:
       - wordpress-f.kth.se
       - wordpress-fysikalen.se
-      - wordpress-ffusion.se
+      # - wordpress-ffusion.se
       - wordpress-fadderiet
       - wordpress-nyHemsida
       - sangbok
       - kons-count
-      - kthfusion-web
-        # - cyberfohs
-        # - bittan-marke-server
-        # - bittan-fysikalen-server
+      # - kthfusion-web
+      # - cyberfohs
+      # - bittan-marke-server
+      # - bittan-fysikalen-server
       - fnkth.se-flask
         # - valkompassen
       - fn-crm-twenty-server
@@ -34,7 +34,7 @@ services:
 
       - ./services/f.kth.se/wordpress:/f.kth.se/wordpress
       - ./services/fysikalen.se/wordpress:/fysikalen.se/wordpress
-      - ./services/ffusion.se/wordpress:/ffusion.se/wordpress
+      # - ./services/ffusion.se/wordpress:/ffusion.se/wordpress
       - ./services/fadderiet/wordpress:/f.kth.se/fadderiet
       - ./services/nyHemsida/wordpress:/f.kth.se/nyHemsida
 
@@ -140,39 +140,6 @@ services:
     environment:
       WORDPRESS_DB_HOST: mariadb-fysikalen.se
       WORDPRESS_DB_NAME: fysikalense
-      WORDPRESS_TABLE_PREFIX: wp_
-
-  # ffusion.se Wordpress and Database
-  mariadb-ffusion.se:
-    container_name: mariadb-ffusion.se
-    image: docker.io/mariadb
-    deploy:
-      resources:
-        limits:
-          cpus: "0.15"
-    restart: unless-stopped
-    volumes:
-      - ./services/ffusion.se/mariadb:/var/lib/mysql
-    env_file: ./services/ffusion.se/.env
-    environment:
-      MARIADB_DATABASE: ffusionse
-
-  wordpress-ffusion.se:
-    container_name: wordpress-ffusion.se
-    image: docker.io/wordpress:6.4.3-php8.3-fpm-alpine
-    deploy:
-      resources:
-        limits:
-          cpus: "0.25"
-    restart: unless-stopped
-    volumes:
-      - ./services/ffusion.se/wordpress:/var/www/html/
-    depends_on:
-      - mariadb-ffusion.se
-    env_file: ./services/ffusion.se/.env
-    environment:
-      WORDPRESS_DB_HOST: mariadb-ffusion.se
-      WORDPRESS_DB_NAME: ffusionse
       WORDPRESS_TABLE_PREFIX: wp_
 
   # f.kth.se/fadderiet Wordpress and Database
@@ -591,11 +558,11 @@ services:
       - ./services/konsfekt/certificates:/konsfekt/certificates
 
   ## KTH Fusion (kthfusion.com)
-  kthfusion-web:
-    container_name: kthfusion-web
-    image: ghcr.io/fysiksektionen/kthfusion-web:${KTHFUSION_WEB_VERSION}
-    restart: unless-stopped
-    deploy:
-      resources:
-        limits:
-          cpus: "0.10"
+  # kthfusion-web:
+  #   container_name: kthfusion-web
+  #   image: ghcr.io/fysiksektionen/kthfusion-web:${KTHFUSION_WEB_VERSION}
+  #   restart: unless-stopped
+  #   deploy:
+  #     resources:
+  #       limits:
+  #         cpus: "0.10"
